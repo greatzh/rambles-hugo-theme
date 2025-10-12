@@ -31,12 +31,25 @@
 :root {
     --text-primary: #100f0f;
     --background-color: #fffcf0;
-    --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
-    --mono-font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    --font-family: "Noto Sans CJK SC", "Source Han Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", "Microsoft YaHei", "WenQuanYi Micro Hei", "Helvetica Neue", Arial, sans-serif;
+    --mono-font-family: "SF Mono", "Monaco", "Inconsolata", "Roboto Mono", "Source Code Pro", monospace;
     --base-font-size: 18px;
-    --base-line-height: 1.6;
+    --base-line-height: 1.7;
     --heading-line-height: 1.3;
     --small-font-size: 0.875rem;
+    
+    /* 字体字重系统 */
+    --font-weight-light: 300;
+    --font-weight-normal: 400;
+    --font-weight-medium: 500;
+    --font-weight-semibold: 600;
+    --font-weight-bold: 700;
+    
+    /* 行高系统 */
+    --line-height-tight: 1.3;
+    --line-height-normal: 1.7;
+    --line-height-relaxed: 1.8;
+    --line-height-code: 1.4;
 }
 
 [data-theme="dark"] {
@@ -46,6 +59,23 @@
     /* Basic */
     html{font-family:var(--font-family);-ms-text-size-adjust:100%;-webkit-text-size-adjust:100%}
     body{margin:0;font-size:var(--base-font-size);line-height:var(--base-line-height);-webkit-font-smoothing:antialiased;color:var(--text-primary);background:var(--background-color);transition: background-color 0.3s ease, color 0.3s ease;}
+    
+    /* 页面切换动画 */
+    .page-transition {
+        opacity: 0;
+        transform: translateY(20px);
+        transition: opacity 0.3s ease-out, transform 0.3s ease-out;
+    }
+    
+    .page-transition.loaded {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    
+    .page-transition.out {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
     article,aside,details,figcaption,figure,footer,header,hgroup,main,menu,nav,section{display:block}
     .container{max-width:45em;margin:0 auto}
     main{outline:none}
@@ -55,10 +85,15 @@
         margin-top: 2rem;
         margin-bottom: 1rem;
         font-family: var(--font-family);
-        font-weight: 600;
-        line-height: var(--heading-line-height);
+        line-height: var(--line-height-tight);
+        font-weight: var(--font-weight-bold);
       }
-      h1{font-size:1.75rem;}h2{font-size:1.5rem;}h3{font-size:1.25rem;}h4{font-size:1.125rem;}h5{font-size:1rem;}h6{font-size:0.875rem;}
+      h1{font-size:1.75rem; font-weight: var(--font-weight-bold);}
+      h2{font-size:1.5rem; font-weight: var(--font-weight-semibold);}
+      h3{font-size:1.25rem; font-weight: var(--font-weight-semibold);}
+      h4{font-size:1.125rem; font-weight: var(--font-weight-medium);}
+      h5{font-size:1rem; font-weight: var(--font-weight-medium);}
+      h6{font-size:0.875rem; font-weight: var(--font-weight-normal);}
 
     /* Links */
     a{color:var(--text-primary);text-decoration:none;border-bottom:1px solid var(--theme-color);transition: all ease-out 0.3s;}
@@ -77,15 +112,15 @@
     /* Code */
     pre{max-width:100%;overflow:auto;border-radius:.5rem;border-width:1px;font-size:1rem;line-height:1.5rem;padding:1.25rem}
     code{border-radius:.5rem;border-width:1px;font-size:.875rem;line-height:1.25rem;padding:.25rem .5rem}
-    code,pre,kbd{color:var(--code-text);background-color:var(--code-background);font-family: var(--mono-font-family);font-size:1rem;transition: color 0.3s ease, background-color 0.3s ease}
+    code,pre,kbd{color:var(--code-text);background-color:var(--code-background);font-family: var(--mono-font-family);font-size:0.9rem;font-weight: var(--font-weight-normal);line-height: var(--line-height-code);transition: color 0.3s ease, background-color 0.3s ease}
     pre code,pre kbd{color:inherit;background-color:inherit}
 
     /* Styles */
     blockquote{border-left:2px solid var(--theme-secondary);padding:.1em 1em;margin-left:.75em;transition: border-color 0.3s ease}
     blockquote>p{font-size:medium;margin-top:.25em;margin-bottom:.25em}
-    p{margin-top:.5em;margin-bottom:.5em;font:400 1em/1.75 Microsoft JhengHei,monospace}
-    .content.post-summary.post-summary p{margin-top:.5em;margin-bottom:.5em;font:400 1em/1.75 Microsoft JhengHei,monospace}
-    ul,ol{font:400 1em/1.95 Microsoft JhengHei,monospace}
+    p{margin-top:.5em;margin-bottom:.5em;font-family: var(--font-family);font-weight: var(--font-weight-normal);line-height: var(--line-height-relaxed);}
+    .content.post-summary.post-summary p{margin-top:.5em;margin-bottom:.5em;font-family: var(--font-family);font-weight: var(--font-weight-normal);line-height: var(--line-height-relaxed);}
+    ul,ol{font-family: var(--font-family);font-weight: var(--font-weight-normal);line-height: var(--line-height-relaxed);}
     hr{color:var(--theme-secondary);background-color:var(--theme-secondary);border:none;height:1px;transition: color 0.3s ease, background-color 0.3s ease}
 
     /* Header */
@@ -169,12 +204,12 @@
     .post-authors{display:inline;list-style-type:none;padding:0;margin:0}
     .post-authors li{display:inline;margin-right:1em}
     article img{max-width:100%;display:block;height:auto;margin:0 auto .3em;border-radius:10px}
-    article figcaption{color:#808080;text-align:center;font-size:.85em}
+    article figcaption{color:hsl(0, 0%, 50%);text-align:center;font-size:.85em}
     article video{max-width:100%;display:block;height:auto;margin:0 auto .3em}
     code.has-jax{-webkit-font-smoothing:antialiased;background:inherit !important;border:none !important;font-size:100%}
     .read-more{margin:1em 0}
     .divider{border-top:thin solid var(--background-muted);display:block;height:1px;border:0;width:25%;margin:1em auto}
-    .post-summary{margin-top:.5em;display:block;font:400 1em/1.75 Microsoft JhengHei,monospace}
+    .post-summary{margin-top:.5em;display:block;font-family: var(--font-family);font-weight: var(--font-weight-normal);line-height: var(--line-height-relaxed);}
     .post-summary>p{display:block}
     .post-translations{margin-left:.5em;list-style:none;padding:0;display:inline;font-size:14px}
     .post-translations>li{display:inline}
@@ -216,7 +251,7 @@
     .pagination-item{display:flex;flex:1;justify-content:center;padding:0}
     .left.pagination-item{border-top-left-radius:6px;border-bottom-left-radius:6px}
     .right.pagination-item{border-top-right-radius:6px;border-bottom-right-radius:6px}
-    .pagination-item a{font-size:larger;color:var(--theme-secondary);background:transparent;border-bottom:0px;padding:1rem;width:100%;transition:all .2s ease-in-out}
+    .pagination-item a{color:var(--theme-secondary);background:transparent;border-bottom:0px;padding:1rem;width:100%;transition:all .2s ease-in-out}
     .pagination-item a:hover,.pagination-item a:focus{color:var(--background-color);background:var(--theme-secondary)}
     .disabled{visibility:hidden}
     .pagination-item a:hover,.pagination-item a:focus{border-bottom:0}
@@ -249,7 +284,7 @@
     }
     .iframe-container{position:relative;width:60%;padding-bottom:33.75%}
     .iframe-container iframe{position:absolute;border-radius:10px;margin-bottom:20px;top:0;left:0;width:100%;height:100%}
-    .table-container{overflow-x:auto;max-width:100%;border-radius:10px;font:400 0.85em/1.05 Microsoft JhengHei,monospace}
+    .table-container{overflow-x:auto;max-width:100%;border-radius:10px;font-family: var(--font-family);font-weight: var(--font-weight-normal);font-size: 0.85em;line-height: var(--line-height-normal);}
 
         .modal {
             display: none;
@@ -303,6 +338,26 @@
         .iframe-container{width:100%;padding-bottom:56.25%}
         .img-shortcode{height: 150px;}
         .visual-caption{margin:0 auto}
+        
+        /* 移动端页面切换优化 */
+        .page-transition {
+            transform: translateY(10px);
+        }
+        
+        .page-transition.out {
+            transform: translateY(-5px);
+        }
+        
+        /* 移动端中文字体优化 */
+        body {
+            font-size: 18px;
+            letter-spacing: 0.03em;
+        }
+        
+        p, .post-summary {
+            letter-spacing: 0.03em;
+            line-height: 1.8;
+        }
     }
 
     @media (min-width: 1366px) {

@@ -1,32 +1,25 @@
 <!DOCTYPE html>
-{{ $dataTheme := "" }}
-{{ if eq site.Params.style "dark-without-switcher" }}
-    {{ $dataTheme = "dark" }}
-{{ end }}
-<html lang="{{ .Site.Params.locale | default .Site.LanguageCode }}" data-theme="{{ $dataTheme }}">
-<head>
-    {{ block "head" . }}
-        {{ partial "head.html" . }}
-    {{ end }}
-</head>
-<body>
+{{ $dataTheme := "" }} {{ if eq site.Params.style "dark-without-switcher" }} {{
+$dataTheme = "dark" }} {{ end }}
+<html
+  lang="{{ .Site.Params.locale | default .Site.LanguageCode }}"
+  data-theme="{{ $dataTheme }}"
+>
+  <head>
+    {{ block "head" . }} {{ partial "head.html" . }} {{ end }}
+  </head>
+  <body>
     <a class="skip-main" href="#main">{{ i18n "skipToContent" }}</a>
-    <header class="common-header"> 
-        {{ block "header" . }}
-            {{ partial "header.html" . }}
-        {{ end }}
+    <header class="common-header">
+      {{ block "header" . }} {{ partial "header.html" . }} {{ end }}
     </header>
-    <div class="container">
-        <main id="main" tabindex="-1"> 
-            {{ block "main" . }}{{ end }}
-        </main>
-        {{ block "footer" . }}
-            {{ partial "footer.html" . }}
-        {{ end }}
+    <div class="container page-transition" id="page-container">
+      <main id="main" tabindex="-1">{{ block "main" . }}{{ end }}</main>
+      {{ block "footer" . }} {{ partial "footer.html" . }} {{ end }}
     </div>
     <!-- Modal for image preview -->
     <div id="imageModal" class="modal" onclick="closeModal()">
-        <img class="modal-content" id="modalImage">
+      <img class="modal-content" id="modalImage" />
     </div>
-</body>
+  </body>
 </html>

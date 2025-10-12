@@ -5,6 +5,30 @@
 <meta name="referrer" content="no-referrer-when-downgrade" />
 <meta name="theme-color" content="#fffcf0" />
 
+<!-- 字体优化 -->
+<style>
+  /* 字体渲染优化 */
+  body {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    font-feature-settings: "kern" 1;
+  }
+
+  /* 中文字体渲染优化 */
+  body {
+    letter-spacing: 0.05em;
+    word-spacing: 0.1em;
+  }
+
+  /* 中文段落优化 */
+  p,
+  .post-summary,
+  .content {
+    text-justify: inter-ideograph;
+  }
+</style>
+
 {{ partial "title.html" . }}
 <meta
   name="description"
@@ -141,6 +165,72 @@ if isset .Site.Params.webmentions "login" }}
 </script>
 
 {{ partial "head-extra.html" . }}
+
+<script>
+  // 页面切换动画
+  (function () {
+    let isNavigating = false;
+
+    // 页面加载完成后的动画
+    function initPageTransition() {
+      const container = document.getElementById("page-container");
+      if (container) {
+        // 延迟一帧确保样式已应用
+        requestAnimationFrame(() => {
+          container.classList.add("loaded");
+        });
+      }
+    }
+
+    // 处理链接点击
+    function handleLinkClick(e) {
+      const link = e.target.closest("a");
+      if (!link) return;
+
+      // 排除外部链接、锚点链接、特殊链接
+      if (
+        link.hostname !== window.location.hostname ||
+        link.hash ||
+        link.target === "_blank" ||
+        link.classList.contains("no-transition")
+      ) {
+        return;
+      }
+
+      e.preventDefault();
+
+      if (isNavigating) return;
+      isNavigating = true;
+
+      const container = document.getElementById("page-container");
+      if (container) {
+        // 开始淡出动画
+        container.classList.add("out");
+
+        // 动画完成后跳转
+        setTimeout(() => {
+          window.location.href = link.href;
+        }, 300);
+      }
+    }
+
+    // 页面加载时初始化
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", initPageTransition);
+    } else {
+      initPageTransition();
+    }
+
+    // 监听链接点击
+    document.addEventListener("click", handleLinkClick);
+
+    // 监听浏览器前进后退
+    window.addEventListener("popstate", () => {
+      if (isNavigating) return;
+      initPageTransition();
+    });
+  })();
+</script>
 
 <script>
   // RSS复制功能
