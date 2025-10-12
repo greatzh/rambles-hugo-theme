@@ -18,7 +18,7 @@
         </span>
         <span class="header-top-controls">
             {{ with .Site.Home.OutputFormats.Get "rss" -}}
-                <a {{ printf "href=%q" .Permalink | safeHTMLAttr }} title="RSS" rel="me" style="text-decoration: none;">
+                <a href="javascript:void(0)" onclick="copyRssUrl('{{ .Permalink }}')" title="复制RSS地址" rel="me" style="text-decoration: none; cursor: pointer;" id="rss-copy-btn">
                 {{ partial "font-awesome.html" (dict "iconName" "rss" "custom" false) }}
                 </a>
             {{ end -}}
